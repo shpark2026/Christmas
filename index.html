@@ -130,7 +130,9 @@ body{margin:0;min-height:100%;display:flex;align-items:center;justify-content:ce
 .ticket div{display:flex;align-items:center;gap:12px;padding:8px 0}
 .ticket div+div{border-top:1px dashed #edd2c6}
 .ticket dt{flex:none;font:14px/1 'Jua',sans-serif;color:#fff;background:var(--pine);border-radius:999px;padding:6px 11px}
-.ticket dd{margin:0;font:18px/1.3 'Jua',sans-serif;color:var(--ink);white-space:nowrap}
+.ticket dd{margin:0;font:18px/1.3 'Jua',sans-serif;color:var(--ink);white-space:nowrap;display:flex;align-items:center;gap:8px;flex:1}
+.dday{margin-left:auto;font:14px/1 'Jua',sans-serif;font-weight:400;color:#fff;background:#dc3449;border-radius:999px;padding:6px 10px;box-shadow:0 3px 8px rgba(163,25,44,.25)}
+.dday:empty{display:none}
 .q{font:400 clamp(24px,6.4vw,28px)/1.3 'Jua',sans-serif;margin:4px 0 16px;color:var(--ink)}
 .row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;min-height:56px}
 .btn{font:19px/1 'Jua',sans-serif;border:0;border-radius:999px;padding:16px 28px;min-height:52px;cursor:pointer;color:#fff;transition:transform .18s ease,box-shadow .18s ease;-webkit-tap-highlight-color:transparent}
@@ -178,7 +180,7 @@ textarea.input{max-width:none;min-height:120px;font:17px/1.55 'Gowun Dodum',sans
     </div>
     <h1 class="en">Christmas Home Party</h1>
     <dl class="ticket">
-      <div><dt>일시</dt><dd>2026.12.25 (금요일)</dd></div>
+      <div><dt>일시</dt><dd>2026.12.25 (금요일)<b class="dday" id="dday"></b></dd></div>
       <div><dt>장소</dt><dd>썽환이집</dd></div>
     </dl>
     <h2 class="q">🎄 나랑 데이트 할래? 🎄</h2>
@@ -388,6 +390,14 @@ textarea.input{max-width:none;min-height:120px;font:17px/1.55 'Gowun Dodum',sans
 
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const $ = (id) => document.getElementById(id);
+
+  /* D-Day (보는 사람 기기의 오늘 날짜 기준) */
+  {
+    const now = new Date();
+    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const diff = Math.round((new Date(2026, 11, 25) - today) / 86400000);
+    $('dday').textContent = diff > 0 ? `D-${diff}` : diff === 0 ? 'D-Day 🎄' : `D+${-diff}`;
+  }
 
   /* 눈 내리기 */
   const n = window.innerWidth < 600 ? 32 : 48;
