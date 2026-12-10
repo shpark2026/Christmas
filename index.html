@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Christmas Home Party</title>
+<meta name="description" content="12월 25일, 썽환이집 크리스마스 홈파티 초대장 💌">
+<meta property="og:title" content="Christmas Home Party 🎄">
+<meta property="og:description" content="12월 25일, 썽환이집 크리스마스 홈파티 초대장 💌">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&family=Mountains+of+Christmas:wght@700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: tender, playful holiday invitation
+   IDEA a printed Christmas party invitation card hung on a red wall under string lights
+   PICTURE a snowy house (invite and keepsake), a gift that opens, then one small winter scene per question
+   COLOUR Christmas red ground, snow-white card, pine green, gold lights
+   TYPE Mountains of Christmas for the English title + Jua / Gowun Dodum for Korean
+   LAYOUT one card on one screen, centred; on phones the card fills the width */
+:root{color-scheme:light;--red:#a3192c;--red-d:#6a0e1c;--pine:#1e5a40;--gold:#f2b84b;--snow:#fffdf8;--ink:#3b1d22;--soft:#8a6268;--edge:#f0cfd3}
+*{box-sizing:border-box;min-width:0}
+html{height:100%}
+body{margin:0;min-height:100%;display:flex;align-items:center;justify-content:center;padding:58px 16px 28px;background:radial-gradient(120% 90% at 50% 0%,#c62b3e 0%,var(--red) 45%,var(--red-d) 100%) fixed;color:var(--ink);font:16px/1.55 'Gowun Dodum','Apple SD Gothic Neo','Malgun Gothic',sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.lights{position:fixed;top:0;left:0;right:0;height:46px;z-index:2;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='46' viewBox='0 0 120 46'%3E%3Cpath d='M0 4 Q60 30 120 4' fill='none' stroke='%23234a36' stroke-width='2'/%3E%3Ccircle cx='20' cy='21.2' r='10' fill='%23ffd166' opacity='.25'/%3E%3Crect x='17.5' y='10.2' width='5' height='5' rx='1' fill='%23234a36'/%3E%3Cellipse cx='20' cy='21.2' rx='4.6' ry='7' fill='%23ffd166'/%3E%3Cellipse cx='18.5' cy='18.5' rx='1.3' ry='2.4' fill='white' opacity='.6'/%3E%3Ccircle cx='60' cy='27' r='10' fill='%235fd38d' opacity='.25'/%3E%3Crect x='57.5' y='16' width='5' height='5' rx='1' fill='%23234a36'/%3E%3Cellipse cx='60' cy='27' rx='4.6' ry='7' fill='%235fd38d'/%3E%3Cellipse cx='58.5' cy='24.3' rx='1.3' ry='2.4' fill='white' opacity='.6'/%3E%3Ccircle cx='100' cy='21.2' r='10' fill='%236ec6ff' opacity='.25'/%3E%3Crect x='97.5' y='10.2' width='5' height='5' rx='1' fill='%23234a36'/%3E%3Cellipse cx='100' cy='21.2' rx='4.6' ry='7' fill='%236ec6ff'/%3E%3Cellipse cx='98.5' cy='18.5' rx='1.3' ry='2.4' fill='white' opacity='.6'/%3E%3C/svg%3E") repeat-x center top/120px 46px}
+.snow{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.snow i{position:absolute;top:-12px;border-radius:50%;background:#fff;animation:fall linear infinite}
+@keyframes fall{to{transform:translate3d(var(--dx),105vh,0)}}
+.cf{position:fixed;top:-40px;z-index:20;pointer-events:none;animation:cf ease-in forwards}
+@keyframes cf{to{transform:translateY(112vh) rotate(360deg);opacity:.3}}
+</style>
+<div class="lights" aria-hidden="true"></div>
+<div class="snow" id="snow" aria-hidden="true"></div>
+
+<!-- 공용 그림 부품 (숨겨진 단계에서도 그라데이션이 보이도록 display:none 대신 0 크기) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14304f"/><stop offset="1" stop-color="#2f6a96"/></linearGradient>
+    <radialGradient id="glow"><stop offset="0" stop-color="#ffd36b" stop-opacity=".6"/><stop offset="1" stop-color="#ffd36b" stop-opacity="0"/></radialGradient>
+    <path id="st" d="M0 -4L1 -1 4 0 1 1 0 4 -1 1 -4 0 -1 -1Z" fill="#fff6d8"/>
+    <g id="pine">
+      <rect x="-4" y="-2" width="8" height="10" fill="#5e3520"/>
+      <path d="M0 -34 L30 2 Q0 7 -30 2Z" fill="#174d38"/>
+      <path d="M0 -52 L24 -18 Q0 -13 -24 -18Z" fill="#1a5940"/>
+      <path d="M0 -70 L18 -38 Q0 -34 -18 -38Z" fill="#1d6346"/>
+      <path d="M0 -70 L6 -59 Q0 -57 -6 -59Z" fill="#fff"/>
+      <path d="M-24 -18 Q0 -13 24 -18 M-30 2 Q0 7 30 2 M-18 -38 Q0 -34 18 -38" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+    </g>
+    <path id="hill" d="M0 150 Q70 128 150 146 T300 140 T400 132 V200 H0Z" fill="#cfe0ee"/>
+    <g id="snowbank">
+      <path d="M0 172 Q90 162 190 174 T400 168 V200 H0Z" fill="#f7fbff"/>
+      <path d="M0 188 Q120 180 240 189 T400 185 V200 H0Z" fill="#e1ecf6"/>
+    </g>
+    <g id="stars">
+      <use href="#st" x="120" y="28"/><use href="#st" x="172" y="44"/><use href="#st" x="262" y="22"/>
+      <use href="#st" x="300" y="46"/><use href="#st" x="366" y="26"/><use href="#st" x="22" y="78"/>
+      <use href="#st" x="104" y="66"/><use href="#st" x="388" y="74"/><use href="#st" x="200" y="18"/>
+    </g>
+    <g id="mini">
+      <rect width="400" height="120" fill="url(#sky)"/>
+      <use href="#stars"/>
+      <use href="#pine" transform="translate(52 98) scale(.62)"/>
+      <use href="#pine" transform="translate(352 98) scale(.7)"/>
+      <use href="#snowbank" transform="translate(0 -78)"/>
+    </g>
+    <g id="house">
+      <rect width="400" height="200" fill="url(#sky)"/>
+      <use href="#stars"/>
+      <circle cx="62" cy="42" r="28" fill="url(#glow)"/>
+      <circle cx="62" cy="42" r="13" fill="#fff3cf"/>
+      <circle cx="68" cy="37" r="11" fill="#193959"/>
+      <use href="#hill"/>
+      <use href="#pine" transform="translate(64 170) scale(.85)"/>
+      <circle cx="232" cy="50" r="5" fill="#fff" opacity=".28"/>
+      <circle cx="238" cy="39" r="6.5" fill="#fff" opacity=".2"/>
+      <circle cx="231" cy="27" r="8" fill="#fff" opacity=".12"/>
+      <rect x="222" y="64" width="16" height="32" fill="#8c3b33"/>
+      <rect x="220" y="60" width="20" height="7" rx="3.5" fill="#fff"/>
+      <rect x="142" y="104" width="116" height="74" fill="#f1dcc0"/>
+      <rect x="142" y="104" width="116" height="9" fill="#d9b994"/>
+      <path d="M130 112 L200 62 L270 112Z" fill="#8e1f2e"/>
+      <path d="M200 62 L270 112 L236 112Z" fill="#7a1827"/>
+      <path d="M124 113 L200 57 L276 113 Q270 117 264 113 L200 70 L136 113 Q130 117 124 113Z" fill="#fff"/>
+      <circle cx="172" cy="136" r="36" fill="url(#glow)"/>
+      <rect x="156" y="121" width="32" height="30" rx="3" fill="#ffcf5e" stroke="#7a3a24" stroke-width="3"/>
+      <path d="M172 121 V151 M156 136 H188" stroke="#7a3a24" stroke-width="2.5"/>
+      <rect x="152" y="150" width="40" height="5" rx="2.5" fill="#fff"/>
+      <path d="M206 178 V140 a13 13 0 0 1 26 0 V178Z" fill="#5b2a20"/>
+      <circle cx="227" cy="160" r="1.8" fill="#f2b84b"/>
+      <circle cx="219" cy="146" r="6.5" fill="none" stroke="#2e7d4f" stroke-width="3.5"/>
+      <path d="M215 152 l4 -3 4 3 -4 2Z" fill="#e23b4e"/>
+      <circle cx="216" cy="142" r="1.3" fill="#e23b4e"/><circle cx="223" cy="144" r="1.3" fill="#e23b4e"/>
+      <rect x="330" y="164" width="10" height="14" fill="#6b3d22"/>
+      <path d="M335 112 L372 166 Q335 172 298 166Z" fill="#1f6b49"/>
+      <path d="M335 112 L372 166 Q353 170 335 171Z" fill="#185a3d"/>
+      <path d="M335 92 L363 136 Q335 141 307 136Z" fill="#23774f"/>
+      <path d="M335 92 L363 136 Q349 139 335 140Z" fill="#1b6342"/>
+      <path d="M335 72 L355 106 Q335 110 315 106Z" fill="#288255"/>
+      <path d="M335 72 L355 106 Q345 108 335 109Z" fill="#1f6b48"/>
+      <path d="M318 128 Q335 136 356 126 M308 156 Q335 166 364 152" fill="none" stroke="#ffe08a" stroke-width="2.6" stroke-linecap="round" stroke-dasharray=".5 6"/>
+      <circle cx="328" cy="100" r="3" fill="#e23b4e"/><circle cx="343" cy="102" r="2.6" fill="#6ec6ff"/>
+      <circle cx="342" cy="122" r="3.2" fill="#ffd166"/><circle cx="318" cy="132" r="3" fill="#6ec6ff"/>
+      <circle cx="351" cy="150" r="3.4" fill="#e23b4e"/><circle cx="325" cy="157" r="3.2" fill="#ffd166"/>
+      <circle cx="335" cy="66" r="17" fill="url(#glow)"/>
+      <path d="M335 57 L337.2 62.9 L343.6 63.2 L338.6 67.2 L340.3 73.3 L335 69.8 L329.7 73.3 L331.4 67.2 L326.4 63.2 L332.8 62.9Z" fill="#ffd166"/>
+      <use href="#snowbank"/>
+      <ellipse cx="200" cy="178" rx="70" ry="4" fill="#dbe7f2"/>
+    </g>
+  </defs>
+</svg>
+
+<style>
+.card{position:relative;z-index:1;width:100%;max-width:440px;background:var(--snow);border-radius:26px;padding:14px 14px 22px;box-shadow:0 22px 44px rgba(40,0,8,.32);text-align:center}
+.card::before{content:"";position:absolute;inset:7px;border:1.5px solid var(--gold);border-radius:20px;opacity:.75;pointer-events:none}
+.step{display:none}
+.step.on{display:block;animation:pop .45s ease both}
+@keyframes pop{from{opacity:0;transform:scale(.95) translateY(10px)}}
+.pic{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:2/1;background:#14304f}
+.pic.mini{aspect-ratio:10/3}
+.pic.keep{aspect-ratio:3/1}
+.pic svg{display:block;width:100%;height:100%}
+.en{font:700 clamp(34px,9vw,46px)/1.05 'Mountains of Christmas',Georgia,cursive;color:var(--red);margin:18px 0 14px;text-wrap:balance}
+.ticket{margin:0 auto 18px;max-width:320px;border:1.5px dashed #e3b9a8;border-radius:14px;padding:6px 16px;background:#fff5ee}
+.ticket div{display:flex;align-items:center;gap:12px;padding:8px 0}
+.ticket div+div{border-top:1px dashed #edd2c6}
+.ticket dt{flex:none;font:14px/1 'Jua',sans-serif;color:#fff;background:var(--pine);border-radius:999px;padding:6px 11px}
+.ticket dd{margin:0;font:18px/1.3 'Jua',sans-serif;color:var(--ink);white-space:nowrap}
+.q{font:400 clamp(24px,6.4vw,28px)/1.3 'Jua',sans-serif;margin:4px 0 16px;color:var(--ink)}
+.row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;min-height:56px}
+.btn{font:19px/1 'Jua',sans-serif;border:0;border-radius:999px;padding:16px 28px;min-height:52px;cursor:pointer;color:#fff;transition:transform .18s ease,box-shadow .18s ease;-webkit-tap-highlight-color:transparent}
+.btn:hover{transform:scale(1.06)}
+.btn:active{transform:scale(.97)}
+.btn:focus-visible,.opt:focus-visible,.back:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.btn:disabled{cursor:default;transform:none}
+.yes{background:linear-gradient(135deg,#dc3449,#a3192c);box-shadow:0 8px 18px rgba(163,25,44,.35)}
+.no{background:#d4cdd0;box-shadow:0 6px 14px rgba(120,100,105,.25)}
+.no.run{position:fixed;z-index:10;margin:0;transition:left .14s ease,top .14s ease,transform .18s ease}
+.t2{font:400 clamp(25px,6.8vw,30px)/1.3 'Jua',sans-serif;margin:20px 0 8px;color:var(--ink);white-space:pre-line;text-wrap:balance}
+.sub{color:var(--soft);margin:0 0 18px;font-size:17px}
+.t2+.field,.t2+.chips,.t2+.grid2{margin-top:18px}
+#lid,#hrt{transform-box:fill-box;transform-origin:50% 100%;transition:transform .6s cubic-bezier(.3,1.5,.5,1),opacity .4s ease}
+#hrt{opacity:0;transform:translateY(10px) scale(.4)}
+.open #lid{transform:translate(-34px,-30px) rotate(-18deg)}
+.open #hrt{opacity:1;transform:translateY(-46px) scale(1.5)}
+.field{display:flex;justify-content:center;margin:0 0 4px}
+.input{width:100%;max-width:260px;min-height:56px;font:22px/1.2 'Jua',sans-serif;color:var(--ink);text-align:center;padding:12px 16px;border:2px solid var(--edge);border-radius:16px;background:#fff;outline:none;transition:border-color .2s ease,box-shadow .2s ease}
+.input:focus{border-color:#dc3449;box-shadow:0 0 0 4px rgba(220,52,73,.15)}
+textarea.input{max-width:none;min-height:120px;font:17px/1.55 'Gowun Dodum',sans-serif;text-align:left;resize:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:0 0 4px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 4px}
+.opt{font:17px/1.25 'Jua',sans-serif;color:var(--ink);background:#fff;border:2px solid var(--edge);border-radius:999px;padding:12px 18px;min-height:48px;cursor:pointer;transition:background .15s ease,border-color .15s ease,color .15s ease,transform .15s ease;-webkit-tap-highlight-color:transparent}
+.grid2 .opt{border-radius:18px;min-height:60px;padding:14px 10px}
+.opt:hover{transform:translateY(-2px);border-color:#e7a3ad}
+.opt[aria-pressed=true]{background:#fde8eb;border-color:#dc3449;color:var(--red)}
+.opt[aria-pressed=true]::before{content:"✓ "}
+.hint{min-height:24px;margin:10px 0 6px;color:#c0283c;font-size:15px}
+.hint.ok{color:var(--pine)}
+.back{background:none;border:0;color:var(--soft);font:15px/1 'Gowun Dodum',sans-serif;margin-top:8px;padding:12px 14px;min-height:44px;cursor:pointer}
+.sum{margin:0 0 16px;border:1.5px dashed #e3b9a8;border-radius:14px;padding:10px 16px 6px;background:#fff5ee;text-align:left}
+.sum-head{font:18px/1.3 'Jua',sans-serif;color:var(--red);text-align:center;margin:2px 0 6px}
+.sum dl div{display:grid;grid-template-columns:7.6em minmax(0,1fr);align-items:center;gap:10px;padding:8px 0}
+.sum dl div+div{border-top:1px dashed #edd2c6}
+.sum dt{justify-self:start;font:13px/1 'Jua',sans-serif;color:#fff;background:var(--pine);border-radius:999px;padding:6px 10px;white-space:nowrap}
+.sum dd{margin:0;font:17px/1.4 'Jua',sans-serif;color:var(--ink);overflow-wrap:anywhere}
+</style>
+<main class="card" id="card">
+
+  <!-- 1페이지: 초대장 -->
+  <section class="step on" id="s1">
+    <div class="pic">
+      <svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMax slice" role="img" aria-label="눈 쌓인 집과 크리스마스 트리"><use href="#house"/></svg>
+    </div>
+    <h1 class="en">Christmas Home Party</h1>
+    <dl class="ticket">
+      <div><dt>일시</dt><dd>2026.12.25 (금요일)</dd></div>
+      <div><dt>장소</dt><dd>썽환이집</dd></div>
+    </dl>
+    <h2 class="q">🎄 나랑 데이트 할래? 🎄</h2>
+    <div class="row" id="playground">
+      <button class="btn yes" id="yesBtn" type="button">응 좋아 ♥</button>
+      <button class="btn no" id="noBtn" type="button">싫어 👣</button>
+    </div>
+  </section>
+
+  <!-- 2페이지: 잠시만.. 좋다고?? -->
+  <section class="step" id="s2">
+    <div class="pic" id="gift">
+      <svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMax slice" role="img" aria-label="리본을 묶은 크리스마스 선물 상자">
+        <rect width="400" height="200" fill="url(#sky)"/>
+        <use href="#stars"/>
+        <use href="#hill"/>
+        <use href="#pine" transform="translate(70 172) scale(.9)"/>
+        <use href="#pine" transform="translate(336 172) scale(1.05)"/>
+        <use href="#snowbank"/>
+        <ellipse cx="200" cy="177" rx="60" ry="5" fill="#cfdeec"/>
+        <path id="hrt" d="M200 112 C188 102 182 96 182 89 a8 8 0 0 1 18 -3 a8 8 0 0 1 18 3 C218 96 212 102 200 112Z" fill="#ff5f7e"/>
+        <rect x="152" y="112" width="96" height="64" rx="4" fill="#c8283b"/>
+        <rect x="216" y="112" width="32" height="64" fill="#a81f31"/>
+        <rect x="193" y="112" width="14" height="64" fill="#f2b84b"/>
+        <rect x="200" y="112" width="7" height="64" fill="#dda03a"/>
+        <g id="lid">
+          <rect x="144" y="94" width="112" height="22" rx="4" fill="#dc3247"/>
+          <rect x="222" y="94" width="34" height="22" fill="#bf2a3d"/>
+          <rect x="193" y="94" width="14" height="22" fill="#f2b84b"/>
+          <path d="M200 94 C186 74 166 80 177 92 C183 97 194 96 200 94Z" fill="#f2b84b"/>
+          <path d="M200 94 C214 74 234 80 223 92 C217 97 206 96 200 94Z" fill="#e3a63d"/>
+          <circle cx="200" cy="94" r="5" fill="#d99a2f"/>
+        </g>
+        <use href="#st" x="132" y="96"/><use href="#st" x="270" y="84"/><use href="#st" x="150" y="64"/><use href="#st" x="252" y="56"/>
+      </svg>
+    </div>
+    <h2 class="t2">잠시만.. 좋다고?? 😭</h2>
+    <p class="sub">난 너가 싫다고 할 줄 알았어 ...</p>
+    <div class="row">
+      <button class="btn yes" id="reallyYesBtn" type="button">응응응응</button>
+    </div>
+  </section>
+
+  <!-- 3페이지: 도착 시간 -->
+  <section class="step" id="s3">
+    <div class="pic mini">
+      <svg viewBox="0 0 400 120" preserveAspectRatio="xMidYMax slice" role="img" aria-label="자명종 시계">
+        <use href="#mini"/>
+        <ellipse cx="200" cy="99" rx="38" ry="4" fill="#cfdeec"/>
+        <path d="M184 86 L178 98 M216 86 L222 98" stroke="#7a1827" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="180" cy="28" r="10" fill="#f2b84b"/><circle cx="220" cy="28" r="10" fill="#e3a63d"/>
+        <circle cx="200" cy="56" r="34" fill="#c8283b"/>
+        <circle cx="200" cy="56" r="27" fill="#fffdf8"/>
+        <path d="M200 33 v5 M200 74 v5 M177 56 h5 M218 56 h5" stroke="#3b1d22" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M200 56 L207 44 M200 56 L200 36" stroke="#3b1d22" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="200" cy="56" r="3" fill="#f2b84b"/>
+      </svg>
+    </div>
+    <h2 class="t2">성화니네집 몇시쯤 올거야??</h2>
+    <div class="grid2" id="times">
+      <button class="opt" type="button" aria-pressed="false" data-v="오전 11시쯤">오전 11시쯤</button>
+      <button class="opt" type="button" aria-pressed="false" data-v="오후 12시쯤">오후 12시쯤</button>
+      <button class="opt" type="button" aria-pressed="false" data-v="오후 1시쯤">오후 1시쯤</button>
+      <button class="opt" type="button" aria-pressed="false" data-v="오후 2시쯤">오후 2시쯤</button>
+    </div>
+    <button class="back" type="button" data-back="2">← 이전</button>
+  </section>
+
+  <!-- 4페이지: 먹고 싶은 거 (복수 선택) -->
+  <section class="step" id="s4">
+    <div class="pic mini">
+      <svg viewBox="0 0 400 120" preserveAspectRatio="xMidYMax slice" role="img" aria-label="김이 나는 전골 냄비">
+        <use href="#mini"/>
+        <path d="M182 50 q-6 -8 0 -16 t0 -16 M200 48 q6 -8 0 -16 t0 -16 M218 50 q-6 -8 0 -16 t0 -16" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".55"/>
+        <ellipse cx="200" cy="99" rx="56" ry="4" fill="#cfdeec"/>
+        <rect x="132" y="68" width="16" height="7" rx="3.5" fill="#46535e"/><rect x="252" y="68" width="16" height="7" rx="3.5" fill="#46535e"/>
+        <path d="M150 68 H250 V80 Q250 98 230 98 H170 Q150 98 150 80Z" fill="#2f3b45"/>
+        <path d="M222 68 H250 V80 Q250 98 230 98 H222Z" fill="#26313a"/>
+        <ellipse cx="200" cy="64" rx="50" ry="7" fill="#f4e3c3"/>
+        <ellipse cx="178" cy="63" rx="11" ry="4" fill="#d65b4a"/><ellipse cx="202" cy="61" rx="10" ry="4" fill="#7cb85a"/>
+        <ellipse cx="224" cy="63" rx="10" ry="4" fill="#e8c27a"/><ellipse cx="190" cy="66" rx="8" ry="3" fill="#f1f6e9"/><ellipse cx="213" cy="66" rx="8" ry="3" fill="#d65b4a"/>
+        <rect x="144" y="66" width="112" height="6" rx="3" fill="#46535e"/>
+      </svg>
+    </div>
+    <h2 class="t2">유니 먹고 싶은거 있어??</h2>
+    <p class="sub">여러 개 골라도 돼!</p>
+    <div class="chips" id="foods">
+      <button class="opt" type="button" aria-pressed="false" data-v="크리스마스 과일 산도">크리스마스 과일 산도</button>
+      <button class="opt" type="button" aria-pressed="false" data-v="밀푀유나베">밀푀유나베</button>
+      <button class="opt" type="button" aria-pressed="false" data-v="닭고기 전골">닭고기 전골</button>
+      <button class="opt" type="button" aria-pressed="false" data-v="어묵탕">어묵탕</button>
+      <button class="opt" type="button" aria-pressed="false" data-v="순두부 파스타">순두부 파스타</button>
+      <button class="opt" type="button" aria-pressed="false" data-v="마라샹궈">마라샹궈</button>
+      <button class="opt" type="button" aria-pressed="false" data-v="모르겠어 ㅠ">모르겠어 ㅠ</button>
+    </div>
+    <p class="hint" id="hint4"></p>
+    <div class="row"><button class="btn yes" id="foodNext" type="button">다 골랐어!</button></div>
+    <button class="back" type="button" data-back="3">← 이전</button>
+  </section>
+
+  <!-- 5페이지: 케이크 -->
+  <section class="step" id="s5">
+    <div class="pic mini">
+      <svg viewBox="0 0 400 120" preserveAspectRatio="xMidYMax slice" role="img" aria-label="딸기를 올린 2단 케이크">
+        <use href="#mini"/>
+        <ellipse cx="200" cy="99" rx="62" ry="6" fill="#e6eef6"/>
+        <rect x="148" y="66" width="104" height="32" rx="6" fill="#fff2e8"/>
+        <path d="M148 72 Q148 66 154 66 H246 Q252 66 252 72 V76 q-6 6 -12 0 t-12 0 t-12 0 t-12 0 t-12 0 t-12 0 t-12 0 t-12 0 t-8 0Z" fill="#f6a5b8"/>
+        <rect x="168" y="40" width="64" height="28" rx="6" fill="#fff8f2"/>
+        <path d="M168 46 Q168 40 174 40 H226 Q232 40 232 46 V50 q-4 5 -8 0 t-8 0 t-8 0 t-8 0 t-8 0 t-8 0 t-8 0 t-8 0Z" fill="#e8576e"/>
+        <rect x="198" y="20" width="4" height="18" rx="1" fill="#fff"/>
+        <ellipse cx="200" cy="15" rx="3.2" ry="5.5" fill="#ffd166"/>
+        <circle cx="182" cy="37" r="5" fill="#d8283f"/><circle cx="218" cy="37" r="5" fill="#d8283f"/>
+        <path d="M179 32 h6 M215 32 h6" stroke="#3e8c4f" stroke-width="2.5" stroke-linecap="round"/>
+        <circle cx="166" cy="88" r="3" fill="#e8576e"/><circle cx="200" cy="90" r="3" fill="#e8576e"/><circle cx="234" cy="88" r="3" fill="#e8576e"/>
+      </svg>
+    </div>
+    <h2 class="t2">케이크 먹으까~~??</h2>
+    <div class="grid2" id="cakes">
+      <button class="opt" type="button" aria-pressed="false" data-v="스초생">스초생</button>
+      <button class="opt" type="button" aria-pressed="false" data-v="꾸덕한 치즈케이크">꾸덕한 치즈케이크</button>
+      <button class="opt" type="button" aria-pressed="false" data-v="딸기케이크">딸기케이크</button>
+      <button class="opt" type="button" aria-pressed="false" data-v="안 땡겨 ㅠ">안 땡겨 ㅠ</button>
+    </div>
+    <button class="back" type="button" data-back="4">← 이전</button>
+  </section>
+
+  <!-- 6페이지: 술 -->
+  <section class="step" id="s6">
+    <div class="pic mini">
+      <svg viewBox="0 0 400 120" preserveAspectRatio="xMidYMax slice" role="img" aria-label="건배하는 와인잔과 맥주잔">
+        <use href="#mini"/>
+        <ellipse cx="202" cy="99" rx="46" ry="4" fill="#cfdeec"/>
+        <g transform="rotate(10 180 96)">
+          <path d="M164 34 H196 Q196 62 180 64 Q164 62 164 34Z" fill="#fff" fill-opacity=".2" stroke="#fff" stroke-width="2"/>
+          <path d="M165.6 46 H194.4 Q193 62 180 63 Q167 62 165.6 46Z" fill="#8e1f2e"/>
+          <path d="M180 64 V92" stroke="#fff" stroke-width="2.5"/>
+          <ellipse cx="180" cy="94" rx="12" ry="3" fill="#fff"/>
+        </g>
+        <g transform="rotate(-10 224 96)">
+          <path d="M240 56 h6 q6 0 6 6 v12 q0 6 -6 6 h-6" fill="none" stroke="#ffe2a0" stroke-width="5"/>
+          <rect x="210" y="46" width="30" height="50" rx="4" fill="#f2b84b"/>
+          <rect x="230" y="46" width="10" height="50" fill="#dda03a"/>
+          <path d="M208 50 q0 -10 8 -8 q4 -8 10 -4 q6 -6 12 0 q6 -2 4 8 V54 H208Z" fill="#fff"/>
+          <circle cx="218" cy="70" r="1.6" fill="#fff" opacity=".7"/><circle cx="224" cy="82" r="1.4" fill="#fff" opacity=".7"/><circle cx="216" cy="88" r="1.2" fill="#fff" opacity=".7"/>
+        </g>
+        <use href="#st" transform="translate(204 30) scale(2)"/>
+      </svg>
+    </div>
+    <h2 class="t2">술 한잔 하까~~??</h2>
+    <div class="grid2" id="drinks">
+      <button class="opt" type="button" aria-pressed="false" data-v="맥주">맥주</button>
+      <button class="opt" type="button" aria-pressed="false" data-v="와인">와인</button>
+      <button class="opt" type="button" aria-pressed="false" data-v="소주">소주</button>
+      <button class="opt" type="button" aria-pressed="false" data-v="술은 별로 ㅠ">술은 별로 ㅠ</button>
+    </div>
+    <button class="back" type="button" data-back="5">← 이전</button>
+  </section>
+
+  <!-- 7페이지: 하고 싶은 거 (주관식) -->
+  <section class="step" id="s7">
+    <div class="pic mini">
+      <svg viewBox="0 0 400 120" preserveAspectRatio="xMidYMax slice" role="img" aria-label="목도리를 두른 눈사람">
+        <use href="#mini"/>
+        <ellipse cx="200" cy="100" rx="30" ry="4" fill="#cfdeec"/>
+        <path d="M181 74 L164 62 M219 74 L236 62" stroke="#6b3d22" stroke-width="2.5" stroke-linecap="round"/>
+        <circle cx="200" cy="80" r="21" fill="#fff" stroke="#dfe9f3" stroke-width="1.5"/>
+        <circle cx="200" cy="49" r="15" fill="#fff" stroke="#dfe9f3" stroke-width="1.5"/>
+        <rect x="184" y="60" width="32" height="7" rx="3.5" fill="#c8283b"/>
+        <rect x="206" y="62" width="7" height="16" rx="3" fill="#a81f31"/>
+        <rect x="188" y="24" width="24" height="16" rx="2" fill="#2b2b2b"/>
+        <rect x="188" y="34" width="24" height="4" fill="#c8283b"/>
+        <rect x="182" y="38" width="36" height="4" rx="2" fill="#2b2b2b"/>
+        <circle cx="195" cy="47" r="1.8" fill="#2b2b2b"/><circle cx="205" cy="47" r="1.8" fill="#2b2b2b"/>
+        <path d="M200 51 l10 2 -10 2Z" fill="#f08a24"/>
+        <circle cx="200" cy="76" r="2" fill="#2b2b2b"/><circle cx="200" cy="86" r="2" fill="#2b2b2b"/>
+      </svg>
+    </div>
+    <h2 class="t2">유니 하고 싶은거 있어??</h2>
+    <p class="sub">(없으면 성환이가 알잘딱 준비함)</p>
+    <div class="field"><textarea class="input" id="wishInput" maxlength="300" placeholder="자유롭게 적어줘!" aria-label="하고 싶은 거"></textarea></div>
+    <p class="hint" id="hint7"></p>
+    <div class="row"><button class="btn yes" id="wishNext" type="button">다 적었어!</button></div>
+    <button class="back" type="button" data-back="6">← 이전</button>
+  </section>
+
+  <!-- 마지막: 약속 카드 -->
+  <section class="step" id="s8">
+    <div class="pic keep">
+      <svg viewBox="0 52 400 133" preserveAspectRatio="xMidYMid slice" role="img" aria-label="눈 쌓인 집과 크리스마스 트리"><use href="#house"/></svg>
+    </div>
+    <h2 class="t2" id="finalTitle">싫다고 안해줘서 기뻐 🎄</h2>
+    <div class="sum">
+      <div class="sum-head">우리의 크리스마스 약속 💌</div>
+      <dl id="sumList" style="margin:0"></dl>
+    </div>
+    <p class="hint" id="sendHint" aria-live="polite"></p>
+  </section>
+
+</main>
+
+<script>
+{
+  /* ▼▼ Formspree에서 받은 폼 주소로 바꿔 주세요 (예: https://formspree.io/f/abcdwxyz) ▼▼ */
+  const FORM_ENDPOINT = 'https://formspree.io/f/mljngakq';
+  /* ▲▲ 여기만 바꾸면 돼요 ▲▲ */
+
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = (id) => document.getElementById(id);
+
+  /* 눈 내리기 */
+  const n = window.innerWidth < 600 ? 32 : 48;
+  let flakes = '';
+  for (let i = 0; i < n; i++) {
+    const s = 2 + Math.random() * 5, d = 7 + Math.random() * 9;
+    flakes += `<i style="left:${(Math.random() * 100).toFixed(1)}vw;width:${s.toFixed(1)}px;height:${s.toFixed(1)}px;opacity:${(.45 + Math.random() * .5).toFixed(2)};animation-duration:${d.toFixed(1)}s;animation-delay:${(-Math.random() * d).toFixed(1)}s;--dx:${Math.round(Math.random() * 60 - 30)}px"></i>`;
+  }
+  if (!reduce) $('snow').innerHTML = flakes;
+
+  /* 답변 */
+  const ans = { time: '', food: [], cake: '', drink: '', wish: '' };
+
+  /* 페이지 전환 */
+  const steps = [...document.querySelectorAll('.step')];
+  const noBtn = $('noBtn');
+  function go(step) {
+    steps.forEach((s) => s.classList.toggle('on', s.id === 's' + step));
+    noBtn.style.display = step === 1 ? '' : 'none';
+    if (step === 2) {
+      $('gift').classList.remove('open');
+      $('reallyYesBtn').disabled = false;
+    }
+    window.scrollTo(0, 0);
+  }
+  document.querySelectorAll('[data-back]').forEach((b) => b.addEventListener('click', () => go(Number(b.dataset.back))));
+
+  /* 컨페티 */
+  function confetti() {
+    if (reduce) return;
+    const em = ['🎄', '🎁', '❄️', '✨', '💖', '⭐', '💕'];
+    for (let i = 0; i < 60; i++) {
+      const p = document.createElement('span');
+      p.className = 'cf';
+      p.textContent = em[Math.floor(Math.random() * em.length)];
+      p.style.left = Math.random() * 100 + 'vw';
+      p.style.fontSize = 18 + Math.random() * 18 + 'px';
+      p.style.animationDuration = 2.2 + Math.random() * 1.8 + 's';
+      p.style.animationDelay = Math.random() * .6 + 's';
+      document.body.appendChild(p);
+      p.addEventListener('animationend', () => p.remove());
+    }
+  }
+
+  /* 1페이지: 응 좋아 / 도망가는 싫어 */
+  $('yesBtn').addEventListener('click', () => go(2));
+
+  let holder = null;
+  function moveNo(cx, cy) {
+    if (!noBtn.classList.contains('run')) {
+      const r0 = noBtn.getBoundingClientRect();
+      holder = document.createElement('span');
+      holder.style.cssText = `display:inline-block;width:${r0.width}px;height:${r0.height}px`;
+      noBtn.parentNode.insertBefore(holder, noBtn);
+      noBtn.style.left = r0.left + 'px';
+      noBtn.style.top = r0.top + 'px';
+      noBtn.classList.add('run');
+      document.body.appendChild(noBtn);
+      void noBtn.offsetWidth;
+    }
+    const pad = 12, bw = noBtn.offsetWidth, bh = noBtn.offsetHeight;
+    const maxX = window.innerWidth - bw - pad, maxY = window.innerHeight - bh - pad;
+    const r = noBtn.getBoundingClientRect();
+    const bx = r.left + bw / 2, by = r.top + bh / 2;
+    const px = typeof cx === 'number' ? cx : bx;
+    const py = typeof cy === 'number' ? cy : by;
+    let x, y;
+    if (typeof cx === 'number') {
+      const dx = bx - cx, dy = by - cy, d = Math.hypot(dx, dy) || 1;
+      const jump = 90 + Math.random() * 70;
+      x = bx + dx / d * jump - bw / 2;
+      y = by + dy / d * jump - bh / 2;
+    }
+    if (x === undefined || x < pad || x > maxX || y < pad || y > maxY) {
+      for (let k = 0; k < 14; k++) {
+        x = pad + Math.random() * Math.max(0, maxX - pad);
+        y = pad + Math.random() * Math.max(0, maxY - pad);
+        if (Math.hypot(x + bw / 2 - px, y + bh / 2 - py) > 180) break;
+      }
+    }
+    noBtn.style.left = Math.min(Math.max(pad, x), maxX) + 'px';
+    noBtn.style.top = Math.min(Math.max(pad, y), maxY) + 'px';
+  }
+  document.addEventListener('mousemove', (e) => {
+    if (!$('s1').classList.contains('on')) return;
+    const r = noBtn.getBoundingClientRect();
+    if (Math.hypot(e.clientX - (r.left + r.width / 2), e.clientY - (r.top + r.height / 2)) < 70) moveNo(e.clientX, e.clientY);
+  });
+  noBtn.addEventListener('touchstart', (e) => {
+    e.preventDefault();
+    const t = e.touches[0];
+    moveNo(t.clientX, t.clientY);
+  }, { passive: false });
+  noBtn.addEventListener('pointerdown', (e) => {
+    if (e.pointerType === 'touch') return;
+    e.preventDefault();
+    moveNo(e.clientX, e.clientY);
+  });
+  noBtn.addEventListener('click', (e) => {
+    e.preventDefault();
+    moveNo();
+  });
+  window.addEventListener('resize', () => {
+    if (!noBtn.classList.contains('run')) return;
+    const pad = 12;
+    const maxX = window.innerWidth - noBtn.offsetWidth - pad;
+    const maxY = window.innerHeight - noBtn.offsetHeight - pad;
+    noBtn.style.left = Math.min(Math.max(pad, parseFloat(noBtn.style.left) || pad), maxX) + 'px';
+    noBtn.style.top = Math.min(Math.max(pad, parseFloat(noBtn.style.top) || pad), maxY) + 'px';
+  });
+
+  /* 2페이지: 응응응응 → 선물 열리고 3페이지로 */
+  $('reallyYesBtn').addEventListener('click', (e) => {
+    e.currentTarget.disabled = true;
+    $('gift').classList.add('open');
+    confetti();
+    setTimeout(() => go(3), reduce ? 300 : 1500);
+  });
+
+  /* 4페이지: 복수 선택 ('모르겠어 ㅠ'는 단독) */
+  const IDK = '모르겠어 ㅠ';
+  const foodBtns = [...document.querySelectorAll('#foods .opt')];
+  foodBtns.forEach((b) => b.addEventListener('click', () => {
+    const on = b.getAttribute('aria-pressed') !== 'true';
+    if (on) {
+      foodBtns.forEach((o) => {
+        if (b.dataset.v === IDK ? o !== b : o.dataset.v === IDK) o.setAttribute('aria-pressed', 'false');
+      });
+    }
+    b.setAttribute('aria-pressed', String(on));
+    $('hint4').textContent = '';
+  }));
+  $('foodNext').addEventListener('click', () => {
+    const sel = foodBtns.filter((b) => b.getAttribute('aria-pressed') === 'true').map((b) => b.dataset.v);
+    if (!sel.length) { $('hint4').textContent = '하나라도 골라줘 🥺'; return; }
+    ans.food = sel;
+    go(5);
+  });
+
+  /* 3·5·6페이지: 하나 고르면 바로 다음으로 */
+  function single(id, key, next) {
+    const bs = [...document.querySelectorAll('#' + id + ' .opt')];
+    bs.forEach((b) => b.addEventListener('click', () => {
+      bs.forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
+      ans[key] = b.dataset.v;
+      setTimeout(() => go(next), reduce ? 0 : 280);
+    }));
+  }
+  single('times', 'time', 4);
+  single('cakes', 'cake', 6);
+  single('drinks', 'drink', 7);
+
+  /* 7페이지: 주관식 */
+  $('wishNext').addEventListener('click', () => {
+    ans.wish = $('wishInput').value.trim();
+    showFinal();
+  });
+
+  /* 마지막: 약속 카드 */
+  function rows() {
+    return [
+      ['일시', '2026.12.25 (금요일)'],
+      ['장소', '썽환이집'],
+      ['도착', ans.time || '-'],
+      ['먹고 싶은 거', ans.food.join(', ')],
+      ['케이크', ans.cake],
+      ['술', ans.drink],
+      ['하고 싶은 거', ans.wish || '성환이가 알잘딱 준비함'],
+    ];
+  }
+  function showFinal() {
+    $('finalTitle').textContent = `싫다고 안해줘서 기뻐,\n${ans.time}에 기다릴게 🎄`;
+    const list = $('sumList');
+    list.textContent = '';
+    rows().forEach(([k, v]) => {
+      const d = document.createElement('div');
+      const dt = document.createElement('dt');
+      const dd = document.createElement('dd');
+      dt.textContent = k;
+      dd.textContent = v;
+      d.append(dt, dd);
+      list.append(d);
+    });
+    go(8);
+    confetti();
+    sendAnswers();
+  }
+
+  /* 답변을 Formspree로 보내서 이메일로 받기 */
+  let sent = false;
+  function setHint(text, ok) {
+    const h = $('sendHint');
+    h.textContent = text;
+    h.classList.toggle('ok', ok);
+  }
+  async function sendAnswers() {
+    if (sent) return;
+    if (FORM_ENDPOINT.includes('YOUR_FORM_ID')) {
+      console.warn('FORM_ENDPOINT를 Formspree 폼 주소로 바꿔 주세요.');
+      return;
+    }
+    sent = true;
+    const data = new FormData();
+    data.append('_subject', '🎄 유니의 크리스마스 데이트 답장');
+    rows().forEach(([k, v]) => data.append(k, v));
+    try {
+      const res = await fetch(FORM_ENDPOINT, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      setHint('성환이한테 답장이 전달됐어 💌', true);
+    } catch (err) {
+      sent = false;
+      setHint('전송이 안 됐어 ㅠ 이 화면을 캡처해서 보내줘 📸', false);
+    }
+  }
+}
+</script>
+</body>
+</html>
